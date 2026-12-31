@@ -141,7 +141,19 @@ The server never holds payer keys. See [SECURITY.md](SECURITY.md).
 
 ## Documentation
 
-GitBook documentation: [docs/](docs/README.md).
+GitBook documentation (source in [docs/](docs/README.md), root set by `.gitbook.yaml`):
+
+| Reader | Start here |
+|---|---|
+| Everyone | [Introduction](docs/README.md), [concepts with worked numbers](docs/concepts.md), [quick start](docs/quick-start.md), [glossary](docs/glossary.md) |
+| Service provider | [Provider guide](docs/guides/providers.md) with a complete program |
+| Buyer or agent | [Buyer guide](docs/guides/buyers.md) |
+| Integrator | [Integrator guide](docs/guides/integrators.md), [library API](docs/reference/library.md), [HTTP routes](docs/reference/http.md), [states and phases](docs/reference/states.md), [configuration](docs/reference/configuration.md), [errors](docs/reference/errors.md) |
+| Reviewer | [Reviewer guide](docs/guides/reviewers.md), [threat model](docs/security/threat-model.md), [limitations](docs/limitations.md), [compatibility](docs/reference/compatibility.md) |
+| Maintainer or contributor | [Maintainer guide](docs/guides/maintainers.md), [developer guide](docs/developer/setup.md), [release checklist](docs/developer/release.md) |
+| Troubleshooting | [FAQ](docs/faq.md), [troubleshooting](docs/troubleshooting.md) |
+
+The escrow contract's documentation is in [recourse-contract](https://github.com/recourse667/recourse-contract/tree/main/docs).
 
 ## Maintainer
 

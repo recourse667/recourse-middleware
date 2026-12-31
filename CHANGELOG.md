@@ -11,3 +11,4 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com) and
 - Chain reconciliation, write-ahead submission and at-most-once job start.
 - In-memory and JSON file job stores, Fetch-style routes, `guard`, and a `node:http` adapter.
 - Offline demo of the accepted and timed-out paths, and a testnet example server.
+- GitBook documentation in `docs/`: concepts, quick start, guides for each reader, full reference, threat model and developer guide.
