@@ -23,6 +23,13 @@
 * [Configuration](reference/configuration.md)
 * [Compatibility](reference/compatibility.md)
 
+## Contract repository
+
+* [Calling the contract directly](contract/integration.md)
+* [Keepers and relayers](contract/keepers.md)
+* [Events](contract/events.md)
+* [Storage, TTL and recovery](contract/storage-and-ttl.md)
+
 ## Security and limits
 
 * [Threat model](security/threat-model.md)
