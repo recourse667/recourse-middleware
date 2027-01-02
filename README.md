@@ -1,5 +1,10 @@
 # recourse-middleware
 
+[![CI](https://github.com/recourse667/recourse-middleware/actions/workflows/ci.yml/badge.svg)](https://github.com/recourse667/recourse-middleware/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/recourse667/recourse-middleware)](https://github.com/recourse667/recourse-middleware/releases)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-GitBook-blue)](https://joseph-6.gitbook.io/recourse-middleware-documentation/)
+
 TypeScript HTTP middleware that escrows Stellar x402-style payments for asynchronous jobs, with
 a deadline-based refund path.
 
