@@ -21,13 +21,13 @@ These are stated plainly so you can decide whether Recourse fits. Each item is a
 | **Not run on a live network** | Tests use a mocked RPC. The escrow contract it targets was run on testnet; the middleware was not. The example server's testnet flow has not been run end to end |
 | **Single-process file store** | `JsonFileJobStore` is safe for one process at a time. Database store: open issue |
 | **At-most-once job start** | A crash or exception between the claim and your runner accepting the job leaves it unstarted; the buyer's remedy is the refund. If `runner.start` throws, it is not retried |
-| **Job failure is not a state** | `runner.status` returning `'failed'` or `'unknown'` changes nothing. A failed job stays `funded` or `running` until the deadline |
+| **Job failure is not a state** | `runner.status` returning `'failed'` or `'unknown'` changes nothing. A failed job stays `funded` or `running` until the deadline. Open issue |
 | **Unseen expired submissions stay `submitted`** | The prepared transaction has a 300 second window. If it expires without reaching a ledger, nothing marks it failed. Open issue |
 | **Archived escrows read as absent** | `RpcChainReader.getEscrow` returns `null`; the report omits `escrow`. No automatic restoration. Open issue |
 | **`settleTxHash` is never set** | Release and refund transactions are not sent through the service, so the service does not learn their hashes. Open issue (settlement receipts) |
 | **`accept` and `refund` are not submitted by the service** | The caller signs and sends them |
 | **No authentication or rate limiting** | Add both in front |
-| **Request ID is derived without a secret** | Guessable keys allow status reads and ID squatting. Require unguessable keys |
+| **Request ID is derived without a secret** | Guessable keys allow status reads and ID squatting. Require unguessable keys. Keyed derivation: open issue |
 | **Network passphrase is checked once** | The check is cached after the first success per `Recourse` instance |
 | **Dynamic prices conflict** | Changing `price(req)` output for an existing key yields `idempotency_conflict` |
 | **No built-in HTTP framework features** | No CORS, no body parsing beyond JSON, no logging beyond the `log` hook. `nodeListener` handles bodies up to 64 KiB |
@@ -51,4 +51,4 @@ See the contract's [compatibility and limitations](https://github.com/recourse66
 
 ## What is planned
 
-The open issues in [Wave issues](wave-issues.md) cover a database job store, a live testnet integration test, recovery of submissions that expired unseen, settlement receipts, restoration of archived escrows and a framework adapter example. Disputes, delivery attestations and a keeper example are later work.
+The open issues in [Wave issues](wave-issues.md) cover a database job store, a live testnet integration test, recovery of submissions that expired unseen, settlement receipts, restoration of archived escrows, a framework adapter example, job failure reporting and keyed request IDs. Disputes, delivery attestations and a keeper example are later work.

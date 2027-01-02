@@ -157,3 +157,53 @@ Test command: `npm run typecheck`
 ### Tech Stack
 
 TypeScript, Express
+
+---
+
+## feat(runner): report job failure in the status
+
+- Complexity: Medium
+- Type: feature
+
+### Summary
+
+`JobRunner.status` can return `'failed'`, but `reconcile` ignores it: a failed job stays `funded` or `running` until the deadline, and the buyer only learns it by waiting. Add a `job_failed` state so clients can stop polling and plan the refund. The escrow is still funded, so choose its phase with care: `guard` must not treat a failed job as ready.
+
+Implementation hints: `reconcile` in `src/middleware.ts`, `JobState` and `phaseOf` in `src/types.ts`. The money rule does not change: the escrow is still refunded only at the deadline. Update `docs/reference/states.md` and the limitations page.
+
+### Acceptance Criteria
+
+- [ ] A mock test shows `runner.status` returning `'failed'` moves the job to `job_failed`, a later `'completed'` does not move it back, and `guard` does not return `ok` for it.
+- [ ] The status report for a failed job includes `refundable: true` once the deadline passes.
+- [ ] CI checks pass
+
+Test command: `npm test`
+
+### Tech Stack
+
+TypeScript, vitest
+
+---
+
+## feat(quote): keyed request IDs with a server secret
+
+- Complexity: Medium
+- Type: feature
+
+### Summary
+
+`requestIdFor` hashes the idempotency key with a fixed prefix, so anyone who can guess a key can read its status or open an escrow under its request ID first. Add an optional `requestIdSecret` to `QuoteConfig` and derive the ID with HMAC-SHA256 when it is set, keeping the current derivation as the default so existing IDs stay valid.
+
+Implementation hints: `src/quote.ts` and the `requestIdFor` method on `Recourse` in `src/middleware.ts`. Never log the secret. Document key rotation: a new secret gives new IDs for new keys only.
+
+### Acceptance Criteria
+
+- [ ] Tests show the same key gives different IDs under two secrets and the old ID when no secret is set.
+- [ ] `docs/reference/configuration.md` and the limitations page describe the option.
+- [ ] CI checks pass
+
+Test command: `npm test`
+
+### Tech Stack
+
+TypeScript, node:crypto, vitest
