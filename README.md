@@ -141,6 +141,11 @@ The server never holds payer keys. See [SECURITY.md](SECURITY.md).
 
 ## Documentation
 
+Documentation sites:
+
+- [Recourse project documentation](https://joseph-6.gitbook.io/recourse-documentation/): how the contract and middleware fit together, money and risk, roadmap
+- [Recourse middleware documentation](https://joseph-6.gitbook.io/recourse-middleware-documentation/): this repository's `docs/` folder
+
 GitBook documentation (source in [docs/](docs/README.md), root set by `.gitbook.yaml`):
 
 | Reader | Start here |
